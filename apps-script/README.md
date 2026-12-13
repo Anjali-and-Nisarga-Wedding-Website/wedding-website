@@ -46,9 +46,7 @@ placeholders in the Apps Script editor each time. The list is short.
    - Execute as: **Me**.
    - Who has access: **Anyone** (not "Anyone with Google account").
    - **Deploy** → copy the `/exec` URL.
-7. Wire the URL into `wedding-website/js/scripts.js` (replace the
-   `[APPS_SCRIPT_EXEC_URL]` placeholder).
-8. Run `npx gulp minify-js` so `scripts.min.js` picks up the new URL.
+7. Put the URL in `APPS_SCRIPT_URL` in `js/site.js`.
 
 ## Iterating later (preserves the URL)
 
@@ -63,14 +61,9 @@ mints a new `/exec` URL and breaks the form.
 
 ## When changing `INVITE_CODE`
 
-The client-side MD5 check in `js/scripts.js` (theatre, but useful UX)
-also needs updating:
-
-```bash
-node -e "console.log(require('crypto').createHash('md5').update('NEW_CODE').digest('hex'))"
-```
-
-Replace the hex in `js/scripts.js` and run `npx gulp minify-js`.
+Change it in the deployed script (Apps Script editor) and redeploy as a
+new version (see above). The site has no copy of the code: the script
+checks it and returns an error message for a wrong code.
 
 ## Quotas to be aware of
 
