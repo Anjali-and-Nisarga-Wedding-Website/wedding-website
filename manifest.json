@@ -1,5 +1,6 @@
 {
-    "name": "",
+    "name": "Anjali & Nisarga",
+    "short_name": "A & N",
     "icons": [
         {
             "src": "android-chrome-192x192.png",
@@ -12,7 +13,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#fbfaf6",
+    "background_color": "#fbfaf6",
     "display": "standalone"
 }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSVP · Anjali &amp; Nisarga</title>
+<meta name="description" content="RSVP for Anjali and Nisarga's wedding, November 19–20, 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anjali-and-nisarga-wedding-website.github.io/wedding-website/rsvp.html">
+<meta property="og:title" content="RSVP · Anjali &amp; Nisarga">
+<meta property="og:description" content="November 19–20, 2027 · Chattanooga, Tennessee">
+<meta property="og:image" content="https://anjali-and-nisarga-wedding-website.github.io/wedding-website/img/gallery/photo-18.jpg">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Anjali and Nisarga, home">A &amp; N</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="story.html">Our Story</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li><a href="travel.html">Travel &amp; Stay</a></li>
+        <li><a class="nav-rsvp" href="rsvp.html" aria-current="page">RSVP</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head has-plants">
+    <img class="plant tl" src="img/plant-tl.png" alt="" aria-hidden="true">
+    <div class="container">
+      <p class="eyebrow">November 19–20, 2027</p>
+      <h1 class="script-title">Kindly Reply</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="lead">Please RSVP with the invite code from your invitation.</p>
+    </div>
+  </section>
+
+  <section class="rsvp-wrap">
+    <div class="container">
+      <div class="rsvp-card">
+        <form id="rsvp-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvp-name">Name</label>
+              <input id="rsvp-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="rsvp-email">Email</label>
+              <input id="rsvp-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvp-party">Party size, including you</label>
+              <select id="rsvp-party" name="party_size" required>
+                <option value="">—</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rsvp-code">Invite code</label>
+              <input id="rsvp-code" name="invite_code" type="text" autocomplete="off" autocapitalize="characters" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-solid" id="rsvp-submit" type="submit">Send RSVP</button>
+          </div>
+        </form>
+        <div class="form-status" id="rsvp-status" role="status" aria-live="polite"></div>
+        <div class="rsvp-done" id="rsvp-done" tabindex="-1" hidden>
+          <p class="script-title">Thank you!</p>
+          <div class="rule" aria-hidden="true"></div>
+          <p>We've received your RSVP.</p>
+          <p class="eyebrow" style="margin-top: 28px">Add to your calendar</p>
+          <div class="cal-links">
+            <a class="text-link" id="cal-google" target="_blank" rel="noopener">Google</a>
+            <a class="text-link" id="cal-apple" download="anjali-nisarga-wedding.ics">Apple</a>
+            <a class="text-link" id="cal-outlook" target="_blank" rel="noopener">Outlook</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="script-title">Anjali &amp; Nisarga</p>
+    <p class="when">November 19–20, 2027 · Chattanooga, Tennessee</p>
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="story.html">Our Story</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="travel.html">Travel &amp; Stay</a></li>
+      <li><a href="rsvp.html">RSVP</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
