@@ -600,25 +600,6 @@ h1, h2, h3, h4 {
   font-size: clamp(72px, 11vw, 132px);
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.28);
 }
-.photo-head .photo-credit {
-  position: absolute;
-  right: 14px;
-  bottom: 10px;
-  z-index: 1;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.photo-credit {
-  font-family: var(--sans);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  color: var(--muted);
-  margin: 10px 0 0;
-}
-.photo-credit a { color: inherit; text-decoration: underline; text-decoration-color: rgba(127, 138, 122, 0.5); }
-
 /* ---------- Events ---------- */
 
 .glance {
@@ -671,24 +652,23 @@ h1, h2, h3, h4 {
   object-fit: cover;
   border-radius: 999px 999px 4px 4px;
 }
-.feature-photo.pair { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: end; }
-.feature-photo.pair img:first-child { aspect-ratio: 3 / 4.4; }
-.feature-photo.pair img:nth-child(2) { aspect-ratio: 3 / 3.4; border-radius: 4px; }
-.feature-photo.pair .photo-credit { grid-column: 1 / -1; }
-.feature-photo.stack { position: relative; padding-bottom: 22%; }
-.feature-photo.stack img { border-radius: 4px; }
-.feature-photo.stack img:first-child { width: 86%; aspect-ratio: 3 / 2.1; object-position: 50% 30%; }
-.feature-photo.stack img:nth-child(2) {
+/* two photos, the second overlapping the first */
+.feature-photo.stack,
+.feature-photo.inset { position: relative; padding-bottom: 20%; }
+.feature-photo.stack img:first-child { width: 86%; aspect-ratio: 3 / 2.1; object-position: 50% 30%; border-radius: 4px; }
+.feature-photo.inset img:first-child { width: 84%; margin-left: auto; }
+.feature-photo.stack img:nth-child(2),
+.feature-photo.inset img:nth-child(2) {
   position: absolute;
-  right: 0;
-  bottom: 30px;
+  bottom: 0;
   width: 56%;
   aspect-ratio: 16 / 9;
   border: 8px solid var(--paper);
   border-radius: 6px;
   box-shadow: 0 24px 50px -28px rgba(40, 48, 36, 0.45);
 }
-.feature-photo.stack .photo-credit { position: absolute; left: 0; bottom: 0; width: 42%; }
+.feature-photo.stack img:nth-child(2) { right: 0; }
+.feature-photo.inset img:nth-child(2) { left: 0; width: 60%; aspect-ratio: 538 / 310; }
 .feature h2 {
   font-size: clamp(44px, 5.4vw, 64px);
   font-weight: 300;
@@ -735,7 +715,6 @@ h1, h2, h3, h4 {
   .feature { grid-template-columns: 1fr; }
   .feature:nth-child(even) .feature-photo { order: 0; }
   .feature-photo { max-width: 420px; width: 100%; margin: 0 auto; }
-  .feature-photo.pair { max-width: none; }
 }
 
 .note-card {

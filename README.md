@@ -27,10 +27,11 @@ rename one, update the navigation in all six files.
   form.
 - `img/gallery/`: engagement photos. `photo-NN.jpg` is the full size and
   `photo-NN-sm.jpg` the thumbnail (600 px on the long edge).
-- `img/venues/`: photos of Chattanooga and the venues from Wikimedia
-  Commons. They are Creative Commons licensed, so each page that shows one
-  credits its author and license next to it. Keep those credits if you
-  move a photo.
+- `img/venues/`: venue photos. `golf-club.jpg` came from the couple; the
+  bridge and Hunter Museum photos are from Wikimedia Commons under
+  Creative Commons licenses that require a credit. The credit is in each
+  image's `title` (hover) text in `events.html`; keep it if you move a
+  photo.
 - `img/plant-tl.png`, `img/plant-br.png`: the eucalyptus art from the
   save-the-date.
 
