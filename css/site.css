@@ -302,12 +302,12 @@ h1, h2, h3, h4 {
 }
 .names span { display: block; }
 .names .amp {
-  font-family: var(--script);
+  font-family: 'Parisienne', var(--script);
   color: var(--gold);
-  font-size: 0.8em;
-  line-height: 0.9;
-  padding-left: 0.85em;
-  margin: 0.04em 0 0.02em;
+  font-size: 0.62em;
+  line-height: 1.05;
+  padding-left: 1.1em;
+  margin: 0.02em 0;
 }
 .hero-date {
   font-size: clamp(24px, 2.6vw, 30px);
