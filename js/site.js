@@ -129,7 +129,7 @@
   function setCalendarLinks() {
     var title = 'Anjali & Nisarga — Wedding';
     var where = 'Chattanooga, TN';
-    var details = 'Wedding weekend. Schedule: https://anjali-and-nisarga-wedding-website.github.io/wedding-website/schedule.html';
+    var details = 'Wedding weekend. Events: https://anjali-and-nisarga-wedding-website.github.io/wedding-website/events.html';
     var enc = encodeURIComponent;
     document.getElementById('cal-google').href =
       'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(title) +

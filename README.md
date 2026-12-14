@@ -8,16 +8,17 @@ edit a file, commit, push.
 
 ## Pages
 
-| File            | Page                                          |
-|-----------------|-----------------------------------------------|
-| `index.html`    | Home                                          |
-| `story.html`    | Our Story, with the engagement photo gallery  |
-| `schedule.html` | The weekend: events, times, venues and attire |
-| `travel.html`   | Travel & Stay: airports and hotels            |
-| `rsvp.html`     | RSVP form                                     |
+| File              | Page                                                   |
+|-------------------|--------------------------------------------------------|
+| `index.html`      | Home                                                   |
+| `story.html`      | Our Story, with the engagement photo gallery           |
+| `events.html`     | Events: sangeet, wedding and reception                 |
+| `hotels.html`     | Hotels: the room block and other hotels nearby         |
+| `directions.html` | Directions: flights, shuttles and driving routes       |
+| `rsvp.html`       | RSVP form                                              |
 
 The header and footer are repeated in each page. If you add a page or
-rename one, update the navigation in all five files.
+rename one, update the navigation in all six files.
 
 ## Shared files
 
@@ -26,6 +27,10 @@ rename one, update the navigation in all five files.
   form.
 - `img/gallery/`: engagement photos. `photo-NN.jpg` is the full size and
   `photo-NN-sm.jpg` the thumbnail (600 px on the long edge).
+- `img/venues/`: photos of Chattanooga and the venues from Wikimedia
+  Commons. They are Creative Commons licensed, so each page that shows one
+  credits its author and license next to it. Keep those credits if you
+  move a photo.
 - `img/plant-tl.png`, `img/plant-br.png`: the eucalyptus art from the
   save-the-date.
 
@@ -35,7 +40,10 @@ rename one, update the navigation in all five files.
 Google Apps Script web app in `apps-script/rsvp.gs`. The script checks the
 invite code and adds a row to the RSVPs sheet. See `apps-script/README.md`.
 
-## Adding a schedule event
+## Editing an event
 
-In `schedule.html`, copy one `<article class="event">` block under the
-right day and fill in the time, name, venue and attire.
+In `events.html`, each event is an `<article class="feature">`. Its times
+are the `<ol class="timeline">` list inside it; add attire as another
+paragraph. The three-item summary near the top (`<ol class="glance">`)
+and the day cards on the home page repeat the start times, so update
+those too.
