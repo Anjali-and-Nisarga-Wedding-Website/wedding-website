@@ -15,10 +15,11 @@ edit a file, commit, push.
 | `events.html`     | Events: sangeet, wedding and reception                 |
 | `hotels.html`     | Hotels: the room block and other hotels nearby         |
 | `directions.html` | Directions: flights, shuttles and driving routes       |
+| `registry.html`   | Registry: the honeymoon fund (Venmo link)              |
 | `rsvp.html`       | RSVP form                                              |
 
 The header and footer are repeated in each page. If you add a page or
-rename one, update the navigation in all six files.
+rename one, update the navigation in all seven files.
 
 ## Shared files
 
