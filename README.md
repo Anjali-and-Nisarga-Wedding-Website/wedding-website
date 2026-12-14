@@ -16,10 +16,11 @@ edit a file, commit, push.
 | `hotels.html`     | Hotels: the room block and other hotels nearby         |
 | `directions.html` | Directions: flights, shuttles and driving routes       |
 | `registry.html`   | Registry: the honeymoon fund (Venmo link)              |
-| `rsvp.html`       | RSVP form                                              |
+| `faq.html`        | FAQ: attire for each event and guest questions         |
+| `rsvp.html`       | RSVP: guests look up their name and reply per event    |
 
 The header and footer are repeated in each page. If you add a page or
-rename one, update the navigation in all seven files.
+rename one, update the navigation in all eight files.
 
 ## Shared files
 
@@ -38,9 +39,15 @@ rename one, update the navigation in all seven files.
 
 ## RSVP
 
-`js/site.js` posts the form (name, email, party size, invite code) to the
-Google Apps Script web app in `apps-script/rsvp.gs`. The script checks the
-invite code and adds a row to the RSVPs sheet. See `apps-script/README.md`.
+Guests type their name, and `js/site.js` asks the Google Apps Script web
+app in `apps-script/rsvp.gs` for their party. They reply per person per
+event, with dietary restrictions, and the script saves that to the Guests
+tab of the RSVP Sheet. The guest list lives in that tab; see
+`apps-script/README.md` to set it up. The event names and times on the
+form are in the `EVENTS` list in `js/site.js`.
+
+A copy of the site with `data-rsvp-demo` on its `<html>` element uses
+sample guests and sends nothing; the preview copy uses this.
 
 ## Editing an event
 

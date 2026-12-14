@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>RSVP · Anjali &amp; Nisarga</title>
-<meta name="description" content="RSVP for Anjali and Nisarga's wedding, November 19–20, 2027.">
+<meta name="description" content="RSVP for Anjali and Nisarga's wedding, November 19–20, 2027: find your invitation by name and reply for each event.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anjali-and-nisarga-wedding-website.github.io/wedding-website/rsvp.html">
 <meta property="og:title" content="RSVP · Anjali &amp; Nisarga">
@@ -37,6 +37,7 @@
         <li><a href="hotels.html">Hotels</a></li>
         <li><a href="directions.html">Directions</a></li>
         <li><a href="registry.html">Registry</a></li>
+        <li><a href="faq.html">FAQ</a></li>
         <li><a class="nav-rsvp" href="rsvp.html" aria-current="page">RSVP</a></li>
       </ul>
     </nav>
@@ -51,55 +52,65 @@
       <p class="eyebrow">November 19–20, 2027</p>
       <h1 class="script-title">Kindly Reply</h1>
       <div class="rule" aria-hidden="true"></div>
-      <p class="lead">Please RSVP with the invite code from your invitation.</p>
+      <p class="lead">Find your invitation by name, then let us know which events you can join.</p>
     </div>
   </section>
 
   <section class="rsvp-wrap">
     <div class="container">
       <div class="rsvp-card">
-        <form id="rsvp-form" novalidate>
-          <div class="field-row">
-            <div class="field">
-              <label for="rsvp-name">Name</label>
-              <input id="rsvp-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="rsvp-email">Email</label>
-              <input id="rsvp-email" name="email" type="email" autocomplete="email" required>
-            </div>
+        <p class="demo-note" id="rsvp-demo-note" hidden>Preview only: try <strong>Alex Morgan</strong> or <strong>Sam Lee</strong>. Nothing is sent.</p>
+
+        <form id="rsvp-find" novalidate>
+          <div class="field">
+            <label for="rsvp-name">Your first and last name</label>
+            <input id="rsvp-name" name="name" type="text" autocomplete="name" required>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="rsvp-party">Party size, including you</label>
-              <select id="rsvp-party" name="party_size" required>
-                <option value="">—</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="rsvp-code">Invite code</label>
-              <input id="rsvp-code" name="invite_code" type="text" autocomplete="off" autocapitalize="characters" required>
-            </div>
+          <p class="field-hint">Please use the name on your invitation.</p>
+          <div class="form-actions">
+            <button class="btn btn-solid" id="rsvp-find-btn" type="submit">Find my invitation</button>
+          </div>
+        </form>
+
+        <div class="rsvp-choose" id="rsvp-choose" hidden>
+          <p>We found more than one invitation with that name. Which one is yours?</p>
+          <div class="choices" id="rsvp-choices"></div>
+        </div>
+
+        <form id="rsvp-form" novalidate hidden>
+          <p class="rsvp-hello" id="rsvp-hello"></p>
+          <p class="field-hint center" id="rsvp-again" hidden>You&rsquo;ve replied before. Change anything below and send it again.</p>
+          <div id="rsvp-events"></div>
+          <div class="field">
+            <label for="rsvp-dietary">Dietary restrictions or allergies</label>
+            <textarea id="rsvp-dietary" name="dietary" rows="3" maxlength="500" placeholder="For example: vegetarian, no nuts. Please include names if it&rsquo;s only for some of you."></textarea>
+          </div>
+          <div class="field">
+            <label for="rsvp-email">Email, for updates (optional)</label>
+            <input id="rsvp-email" name="email" type="email" autocomplete="email" maxlength="200">
           </div>
           <div class="form-actions">
             <button class="btn btn-solid" id="rsvp-submit" type="submit">Send RSVP</button>
+            <p><button class="link-button" id="rsvp-restart" type="button">Not you? Search again</button></p>
           </div>
         </form>
+
         <div class="form-status" id="rsvp-status" role="status" aria-live="polite"></div>
+
         <div class="rsvp-done" id="rsvp-done" tabindex="-1" hidden>
           <p class="script-title">Thank you!</p>
           <div class="rule" aria-hidden="true"></div>
-          <p>We've received your RSVP.</p>
-          <p class="eyebrow" style="margin-top: 28px">Add to your calendar</p>
-          <div class="cal-links">
-            <a class="text-link" id="cal-google" target="_blank" rel="noopener">Google</a>
-            <a class="text-link" id="cal-apple" download="anjali-nisarga-wedding.ics">Apple</a>
-            <a class="text-link" id="cal-outlook" target="_blank" rel="noopener">Outlook</a>
+          <p id="rsvp-done-msg">We&rsquo;ve received your RSVP.</p>
+          <ul class="rsvp-summary" id="rsvp-summary"></ul>
+          <div id="rsvp-cal">
+            <p class="eyebrow" style="margin-top: 28px">Add to your calendar</p>
+            <div class="cal-links">
+              <a class="text-link" id="cal-google" target="_blank" rel="noopener">Google</a>
+              <a class="text-link" id="cal-apple" download="anjali-nisarga-wedding.ics">Apple</a>
+              <a class="text-link" id="cal-outlook" target="_blank" rel="noopener">Outlook</a>
+            </div>
           </div>
+          <p style="margin-top: 28px"><button class="link-button" id="rsvp-edit" type="button">Change your reply</button></p>
         </div>
       </div>
     </div>
@@ -118,6 +129,7 @@
       <li><a href="hotels.html">Hotels</a></li>
       <li><a href="directions.html">Directions</a></li>
       <li><a href="registry.html">Registry</a></li>
+      <li><a href="faq.html">FAQ</a></li>
       <li><a href="rsvp.html">RSVP</a></li>
     </ul>
   </div>

@@ -1,75 +1,74 @@
-# Apps Script — RSVP backend
+# Apps Script: the wedding website's RSVP backend
 
-This directory holds the Google Apps Script source for the RSVP form's
-backend. The deployed Web App is bound to a Google Sheet titled
-**Anjali & Nisarga RSVPs** with a tab named **RSVPs**.
+`rsvp.gs` is the Google Apps Script behind the **RSVP page of the wedding
+website**. It is bound to the Google Sheet **Anjali & Nisarga RSVPs**.
 
-## Why a committed `.gs` file
+It is **not** the save-the-date's script. The save-the-date form has its
+own script and Sheet, and nothing here changes them. To tell them apart,
+open **Deploy → Manage deployments** in the Apps Script editor and look at
+the end of the web app URL:
 
-Apps Script has no native git integration. Keeping a copy here means:
+| Script                        | Web app URL ends with |
+|-------------------------------|-----------------------|
+| Wedding website RSVP (this)   | `...FpP_w-/exec`      |
+| Save-the-date (leave alone)   | `...ULZc_j/exec`      |
 
-- The doPost logic is reviewable in PR diffs.
-- The deployed script can be restored from this file in a few clicks if
-  the Apps Script project ever gets lost.
+## How it works
+
+- Guests type their name on the RSVP page. The site asks the script
+  (`GET ?action=lookup&name=...`), which finds them on the **Guests** tab
+  and returns everyone in their party, the events each person is invited
+  to, and any earlier reply.
+- Guests choose attending or not attending per person per event and can
+  add dietary restrictions and an email. The site sends that
+  (`POST action=rsvp`), and the script writes it to the Guests tab, adds
+  rows to the **RSVP log** tab and emails you a summary.
+- A post without an action comes from the old site's form (invite code).
+  It still goes to the **RSVPs** tab, so the live site keeps working until
+  the redesign replaces it.
+
+## The Guests tab
+
+One row per guest. `setupSheets` creates the tab with these columns:
+
+| Column           | What to put there |
+|------------------|-------------------|
+| Party            | The same number for people who reply together (a couple, a family). |
+| Name             | First and last name, as on the invitation. |
+| Other names      | Optional: nicknames or other spellings, separated by commas. |
+| Sangeet, Wedding, Reception | Leave blank if invited. Write `no` if this person is not invited to that event. |
+| Sangeet RSVP ... Updated | Leave empty: the script fills these in. |
+
+Matching ignores capitals, accents, punctuation and middle names, so
+"anjali chandra" finds "Anjali R. Chandra".
 
 ## Placeholders
 
-The committed `rsvp.gs` ships with three tokens unfilled:
+The committed `rsvp.gs` keeps two values as placeholders so they never
+land in public git history. Fill them in in the Apps Script editor:
 
-| Constant       | Committed value          | Deployed value (in the Apps Script editor) |
-|----------------|--------------------------|--------------------------------------------|
-| `INVITE_CODE`  | `'[INVITE_CODE]'`        | the real code (currently `WEDDING2026`)    |
-| `TO_ADDRESSES` | `['[TO_EMAIL_1]', ...]`  | actual Gmail addresses for the couple      |
-| `SHEET_NAME`   | `'RSVPs'`                | same — no change                           |
+| Constant       | Committed value         | In the editor                              |
+|----------------|-------------------------|--------------------------------------------|
+| `INVITE_CODE`  | `'[INVITE_CODE]'`       | the old site's invite code, as it is today |
+| `TO_ADDRESSES` | `['[TO_EMAIL_1]', ...]` | your two email addresses                   |
 
-Why: we don't want the invite code or recipient emails in public git
-history. Tradeoff: editing the script means manually re-filling these
-placeholders in the Apps Script editor each time. The list is short.
+## Updating the deployed script (keeps the same URL)
 
-## First deploy (one time)
+1. Open the Sheet **Anjali & Nisarga RSVPs** → **Extensions → Apps Script**.
+   Check the URL ending (table above) before changing anything.
+2. Replace everything in `Code.gs` with `rsvp.gs` from this folder, and
+   fill in the two placeholders. Save.
+3. Choose `setupSheets` in the function menu → **Run**. Google asks for
+   permission the first time; allow it. The Guests and RSVP log tabs appear.
+4. Add your guest list to the Guests tab.
+5. Change the name in `testLookup` to someone on the list → **Run** →
+   check the log shows their party.
+6. **Deploy → Manage deployments → ✏️ (pencil)** → Version: **New
+   version** → **Deploy**.
 
-1. From the bound Sheet: **Extensions → Apps Script**.
-2. Replace the default stub in `Code.gs` with the contents of
-   `rsvp.gs`. Fill in the three placeholders.
-3. Save (Cmd+S). Name the project `Anjali & Nisarga RSVP`.
-4. Pick `testWriteRow` from the function dropdown → **Run**. First run
-   triggers OAuth:
-   - "Authorization required" → Review permissions → pick the same
-     Google account that owns the Sheet → "Google hasn't verified
-     this app" → **Advanced** → **Go to Anjali & Nisarga RSVP
-     (unsafe)** → **Allow**.
-   - A test row tagged `TEST SUBMISSION — DELETE ME` should appear in
-     the Sheet, and both `TO_ADDRESSES` should receive a test email.
-5. Delete the test row from the Sheet.
-6. **Deploy → New deployment → ⚙ → Web app**.
-   - Description: `RSVP doPost v1`.
-   - Execute as: **Me**.
-   - Who has access: **Anyone** (not "Anyone with Google account").
-   - **Deploy** → copy the `/exec` URL.
-7. Put the URL in `APPS_SCRIPT_URL` in `js/site.js`.
+Never click **New deployment**: that makes a new URL and breaks the form.
 
-## Iterating later (preserves the URL)
+## Quotas
 
-**Critical**: never click "New deployment" again after step 6. That
-mints a new `/exec` URL and breaks the form.
-
-1. Edit the script in the Apps Script editor → Save.
-2. **Deploy → Manage deployments → ✏️** (pencil icon on the existing
-   deployment) → Version: **New version** → Description: a short
-   note → **Deploy**.
-3. The same `/exec` URL keeps working with the new code.
-
-## When changing `INVITE_CODE`
-
-Change it in the deployed script (Apps Script editor) and redeploy as a
-new version (see above). The site has no copy of the code: the script
-checks it and returns an error message for a wrong code.
-
-## Quotas to be aware of
-
-- **MailApp.sendEmail**: 100/day on free Gmail, 1500/day on Workspace.
-  At wedding scale (hundreds of RSVPs over weeks) this is plenty.
-- **Apps Script execution time**: 30 s per invocation. doPost finishes
-  in <1 s; lock wait is capped at 10 s.
-- **200-version cap** on the Apps Script project — won't hit it for a
-  wedding site, but delete old versions if you're iterating heavily.
+- `MailApp.sendEmail`: 100 a day on a free Gmail account.
+- 30 seconds per request; a lookup or reply takes well under a second.
