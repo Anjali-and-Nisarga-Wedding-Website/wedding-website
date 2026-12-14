@@ -307,7 +307,8 @@ h1, h2, h3, h4 {
   font-size: 0.62em;
   line-height: 1.05;
   padding-left: 1.1em;
-  margin: 0.02em 0;
+  /* even space to "Anjali" and "Nisarga", clear of the j's tail */
+  margin: 0.15em 0 0.13em;
 }
 .hero-date {
   font-size: clamp(24px, 2.6vw, 30px);
@@ -350,7 +351,7 @@ h1, h2, h3, h4 {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-photo { max-width: 340px; margin: 0 auto; width: 100%; }
   .hero-text { text-align: center; }
-  .names .amp { padding-left: 0; }
+  .names .amp { padding-left: 0; margin: 0.31em 0 0.2em; }
   .hero .rule { margin: 28px auto; }
   .hero-actions { justify-content: center; }
 }
@@ -388,9 +389,11 @@ h1, h2, h3, h4 {
             mask: radial-gradient(circle at 18% 18%, #000 44%, transparent 67%);
   }
   .names { font-size: clamp(80px, 9.6vw, 150px); }
-  .hero .eyebrow { font-size: clamp(13px, 1.1vw, 16px); margin-bottom: 22px; }
+  .hero .eyebrow { font-size: clamp(13px, 1.1vw, 16px); margin-bottom: clamp(14px, 2.4vh, 22px); }
+  /* shorter screens: tighten the small gaps so the buttons stay on screen */
+  .hero .rule { margin-top: clamp(20px, 3.6vh, 32px); margin-bottom: clamp(20px, 3.6vh, 32px); }
   .hero-date { font-size: clamp(26px, 2.4vw, 34px); }
-  .hero-place { font-size: clamp(12.5px, 1vw, 14px); }
+  .hero-place { font-size: clamp(12.5px, 1vw, 14px); margin-bottom: clamp(24px, 4vh, 36px); }
 }
 
 /* ---------- Generic sections ---------- */
