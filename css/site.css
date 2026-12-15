@@ -190,6 +190,8 @@ h1, h2, h3, h4 {
   line-height: 1;
   white-space: nowrap;
 }
+/* the Parisienne "&" used beside the script lettering (logo and footer) */
+.amp-alt { font-family: 'Parisienne', var(--script); font-size: 0.8em; }
 .site-nav ul {
   list-style: none;
   margin: 0;
@@ -541,6 +543,7 @@ h1, h2, h3, h4 {
 .chapter-photo.pair img:last-child { margin-top: 18%; }
 .chapter h2, .chapter-intro h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 18px; }
 .section .script-title { font-size: clamp(46px, 6vw, 72px); }
+.chapter-text .closing-line { font-style: italic; font-size: 1.15em; color: var(--ink); }
 
 /* The couple's portrait, centered under the page title */
 .story-portrait {

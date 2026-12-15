@@ -34,6 +34,8 @@ rename one, update the navigation in all eight files.
   Creative Commons licenses that require a credit. The credit is in each
   image's `title` (hover) text in `events.html`; keep it if you move a
   photo.
+- `img/story/`: photos for the Our Story chapters, from the couple's own
+  photos, cropped to 720 x 900 with location and camera data removed.
 - `img/plant-tl.png`, `img/plant-br.png`: the eucalyptus art from the
   save-the-date.
 
