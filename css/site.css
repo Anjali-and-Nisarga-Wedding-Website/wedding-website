@@ -350,6 +350,12 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 860px) {
+  /* corner leaf, kept clear of the centered "We're getting married" */
+  .hero .plant {
+    width: 135px; top: -14px; left: -20px;
+    -webkit-mask: radial-gradient(55% 95% at 12% 15%, #000 50%, transparent 100%);
+            mask: radial-gradient(55% 95% at 12% 15%, #000 50%, transparent 100%);
+  }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-photo { max-width: 340px; margin: 0 auto; width: 100%; }
   .hero-text { text-align: center; }
@@ -369,6 +375,9 @@ h1, h2, h3, h4 {
     align-items: center;
     min-height: calc(100vh - var(--header-h));
     padding: clamp(32px, 4vh, 56px) 0;
+    --names-f: clamp(80px, 9.6vw, 150px);
+    /* empty space left of the text: the leaf stays inside it */
+    --gutter: calc((100vw - max(3.05 * var(--names-f), 260px) - clamp(28px, 3vw, 44px) - var(--photo-w)) / 2);
   }
   @supports (height: 100svh) {
     .hero {
@@ -383,14 +392,14 @@ h1, h2, h3, h4 {
     gap: clamp(28px, 3vw, 44px);
   }
   .hero .plant {
-    width: clamp(260px, 22vw, 420px);
+    width: clamp(110px, calc((var(--gutter) - 16px) * 1.28), 460px);
     top: -6px;
     left: -6px;
     opacity: 1;
-    -webkit-mask: radial-gradient(circle at 18% 18%, #000 44%, transparent 67%);
-            mask: radial-gradient(circle at 18% 18%, #000 44%, transparent 67%);
+    -webkit-mask: radial-gradient(62% 95% at 15% 18%, #000 50%, transparent 100%);
+            mask: radial-gradient(62% 95% at 15% 18%, #000 50%, transparent 100%);
   }
-  .names { font-size: clamp(80px, 9.6vw, 150px); }
+  .names { font-size: var(--names-f); }
   .hero .eyebrow { font-size: clamp(13px, 1.1vw, 16px); margin-bottom: clamp(14px, 2.4vh, 22px); }
   /* shorter screens: tighten the small gaps so the buttons stay on screen */
   .hero .rule { margin-top: clamp(20px, 3.6vh, 32px); margin-bottom: clamp(20px, 3.6vh, 32px); }
