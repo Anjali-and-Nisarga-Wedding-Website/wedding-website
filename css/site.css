@@ -706,12 +706,9 @@ h1, h2, h3, h4 {
   border-radius: 999px 999px 4px 4px;
 }
 /* two photos, the second overlapping the first */
-.feature-photo.stack,
-.feature-photo.inset { position: relative; padding-bottom: 20%; }
+.feature-photo.stack { position: relative; padding-bottom: 20%; }
 .feature-photo.stack img:first-child { width: 86%; aspect-ratio: 3 / 2.1; object-position: 50% 30%; border-radius: 4px; }
-.feature-photo.inset img:first-child { width: 84%; margin-left: auto; }
-.feature-photo.stack img:nth-child(2),
-.feature-photo.inset img:nth-child(2) {
+.feature-photo.stack img:nth-child(2) {
   position: absolute;
   bottom: 0;
   width: 56%;
@@ -721,7 +718,15 @@ h1, h2, h3, h4 {
   box-shadow: 0 24px 50px -28px rgba(40, 48, 36, 0.45);
 }
 .feature-photo.stack img:nth-child(2) { right: 0; }
-.feature-photo.inset img:nth-child(2) { left: 0; width: 60%; aspect-ratio: 538 / 310; }
+/* a single landscape venue photo, shown near its own size */
+.feature-photo.venue img {
+  max-width: 538px;
+  margin: 0 auto;
+  display: block;
+  aspect-ratio: 538 / 310;
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -28px rgba(40, 48, 36, 0.45);
+}
 .feature h2 {
   font-size: clamp(44px, 5.4vw, 64px);
   font-weight: 300;
