@@ -27,7 +27,8 @@ rename one, update the navigation in all eight files.
 - `css/site.css`: all styles. Colours and fonts match the save-the-date.
 - `js/site.js`: mobile menu, photo viewer, fade-in on scroll, and the RSVP
   form.
-- `img/gallery/`: engagement photos. `photo-NN.jpg` is the full size and
+- `img/gallery/`: gallery photos (the engagement shoot plus candids; see
+  `manifest.txt`). `photo-NN.jpg` is the full size and
   `photo-NN-sm.jpg` the thumbnail (600 px on the long edge).
 - `img/venues/`: venue photos. `golf-club.jpg` came from the couple; the
   bridge and Hunter Museum photos are from Wikimedia Commons under

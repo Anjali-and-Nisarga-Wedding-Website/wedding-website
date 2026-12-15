@@ -26,3 +26,9 @@ photo-18.jpg   IMG_2960.jpeg        4000x6000     5346        1066x1600     266
 photo-19.jpg   IMG_3006.jpeg        3668x5502     4017        1066x1600     346     
 photo-20.jpg   IMG_5886.jpeg        1536x2048     1127        1200x1600     559     
 photo-21.jpg   IMG_5990.jpeg        1536x2048     1317        1200x1600     690     
+
+Added 2026-12-15 from the couple's Memory Lane photos (candids; metadata removed):
+photo-22.jpg   y1_06_plum_island_beach.jpg        1537x2049  ->  1200x1600
+photo-23.jpg   y3_03_japan_uji_matcha.jpg         1536x2048  ->  1200x1600
+photo-24.jpg   y3_12_porto_boat.jpg               2048x1536  ->  1600x1200
+photo-25.jpg   y4_07_ne_summer_sunset_couple.jpg  1536x2048  ->  1200x1600
